@@ -74,7 +74,7 @@ tick(); setInterval(tick, 1000);
 // ---- music ----
 const play = $("#play"), deck = $("#deck");
 Beat.onchange(src => {
-  play.textContent = src ? "Pause Discoteca" : "Play Discoteca"; play.classList.toggle("playing", !!src); deck.hidden = src !== "tube";
+  play.textContent = src === "ad" ? "After the ad…" : src ? "Pause Discoteca" : "Play Discoteca"; play.classList.toggle("playing", !!src); deck.hidden = src !== "tube" && src !== "ad";
 });
 play.addEventListener("click", () => {
   // show the box before YouTube builds its player: it hung more often when built hidden
