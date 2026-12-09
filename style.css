@@ -128,3 +128,4 @@ footer h2 { font-size: var(--s-huge); margin-bottom: 24px; }
 }
 @media (max-width: 900px) { #deck { bottom: 196px; } }
 @media (max-width: 480px) { #deck { bottom: 84px; } }
+a[href^="tel:"] { white-space: nowrap; }
