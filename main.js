@@ -106,15 +106,23 @@ function story() {                                              // 1080 x 1920, 
   x.font = "600 34px Syne"; x.fillText("31 December, Rabat. @mazal.morocco", 540, 1755);
   return c;
 }
-const card = $("#card");
+const card = $("#card"), get = $("a", card), ua = navigator.userAgent;
+let file;
 $("button", card).addEventListener("click", () => card.close());
 card.addEventListener("close", () => URL.revokeObjectURL($("img", card).src));
 $("#loom").addEventListener("submit", e => {
   e.preventDefault();
   story().toBlob(b => {
-    const a = document.createElement("a"); a.href = $("img", card).src = URL.createObjectURL(b); a.download = "my-mazal-rug.png";
-    card.showModal(); if (matchMedia("(hover: hover)").matches) a.click();      // computers also get the file
+    file = new File([b], get.download, { type: "image/png" }); get.href = $("img", card).src = URL.createObjectURL(file);
+    $("p", card).textContent = "Post it on your story with @mazal.morocco."; card.showModal();
   });
+});
+get.addEventListener("click", e => {
+  const blocked = () => $("p", card).textContent = "This app blocks downloads. Open this page in Safari or Chrome, or take a screenshot.";
+  // iPhone and iPad: a plain download lands in Files, the share sheet has "Save Image" and Instagram
+  if (/iPhone|iPad|Macintosh/.test(ua) && navigator.maxTouchPoints > 1 && navigator.canShare?.({ files: [file] })) {
+    e.preventDefault(); navigator.share({ files: [file] }).catch(err => { if (err.name !== "AbortError") blocked(); });
+  } else if (/Instagram|FBA[NV]|TikTok|musical_ly|Bytedance|; wv\)/.test(ua)) { e.preventDefault(); blocked(); }
 });
 
 // ---- entrances ----
